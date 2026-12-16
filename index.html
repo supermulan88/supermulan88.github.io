@@ -3,150 +3,69 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BreathDX™ — Point-of-Care Breath Cancer Screening | AATG</title>
-<meta name="description" content="BreathDX by AATG: a point-of-care system that screens for cancer from a single breath — handheld sampler, compact analyzer, and calibrated AI risk report in under 15 minutes.">
+<title>AATG — Advanced Analytical Technology Group | Molecular detection instruments</title>
+<meta name="description" content="Advanced Analytical Technology Group (AATG) is a New Jersey R&D company building molecular detection instruments: a compact gas chromatography detector that identifies each compound as it elutes, BreathDX breath screening, and r-Guard chemical threat identification.">
 <link rel="icon" type="image/png" href="images/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/aatg.css">
 <style>
-/* BreathDX page specifics */
-.hero{position:relative; padding:74px 0 40px; overflow:hidden}
-.hero-grid{display:grid; grid-template-columns:1.06fr .94fr; gap:56px; align-items:center}
-.hero .tags{margin:22px 0 20px}
-.hero h1{font-size:clamp(38px,5.4vw,62px); font-weight:600; letter-spacing:-.03em}
-.hero h1 .u{color:var(--teal); white-space:nowrap}
-.hero p.lede{font-size:18.5px; color:var(--body); margin:22px 0 30px; max-width:33em}
-.hero p.lede b{color:var(--ink); font-weight:600}
+/* Home page specifics */
+.home-hero{background:var(--navy); color:#cdd8de; padding:88px 0 70px}
+.home-hero h1{color:#fff; font-size:clamp(34px,4.8vw,56px); margin:18px 0 22px; max-width:15em; letter-spacing:-.03em}
+.home-hero h1 .u{color:var(--teal-lite)}
+.home-hero p.lede{font-size:18.5px; color:#9fb3bd; max-width:44em; margin-bottom:30px}
+.home-hero p.lede b{color:#fff; font-weight:600}
+.home-hero .eyebrow{color:var(--teal-lite)}
+.home-hero .eyebrow::before{background:#2b5457}
 .cta-row{display:flex; gap:13px; flex-wrap:wrap; align-items:center}
-.hero-trust{margin-top:30px; padding-top:22px; border-top:1px solid var(--line-soft); display:flex; gap:26px; flex-wrap:wrap; font-size:12.5px; color:var(--muted)}
-.hero-trust b{color:var(--ink); font-weight:600}
-.hero-trust span{display:inline-flex; align-items:center; gap:7px}
-.dot{width:6px; height:6px; border-radius:50%; background:var(--teal)}
-.device-card{background:linear-gradient(160deg,#fff,#f1f5f5); border:1px solid var(--line); border-radius:16px; padding:30px 30px 22px; box-shadow:var(--shadow); position:relative; overflow:hidden}
-.device-card::before{content:""; position:absolute; inset:0; background:radial-gradient(120% 90% at 80% 0%, rgba(14,110,114,.08), transparent 60%)}
-.device-card img{position:relative; width:100%; border-radius:8px}
-.device-meta{display:flex; justify-content:space-between; align-items:flex-end; margin-top:18px; position:relative}
-.device-meta .name{font-family:var(--display); font-weight:600; font-size:17px; color:var(--ink)}
-.device-meta .role{font-family:var(--mono); font-size:11px; color:var(--faint); letter-spacing:.06em; text-transform:uppercase}
-.breathline{position:absolute; left:0; right:0; bottom:-2px; height:120px; pointer-events:none; opacity:.9}
-.breathline path{fill:none; stroke:var(--teal); stroke-width:1.8}
+.hero-facts{margin-top:44px; display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.08); border-radius:10px; overflow:hidden}
+.hero-facts a,.hero-facts div{background:#0b1b27; padding:18px 18px 16px; display:block; transition:background .15s}
+.hero-facts a:hover{background:#10242f}
+.hero-facts .k{font-family:var(--mono); font-size:10.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--teal-lite); margin-bottom:6px}
+.hero-facts .t{font-size:14px; color:#cdd8de; line-height:1.45}
 
-/* proof */
-.proof-grid{display:grid; grid-template-columns:1.15fr 1fr; gap:30px; align-items:stretch}
-.proof-facts{display:flex; flex-direction:column; gap:12px; justify-content:center}
-.pf{background:#0a121a; border:1px solid #1e2c37; border-radius:10px; padding:16px 18px}
-.pf-k{font-family:var(--mono); font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--teal-lite); margin-bottom:6px}
-.pf-t{font-size:14px; color:#9fb0ba}
-.gui{background:#0a121a; border:1px solid #1e2c37; border-radius:12px; padding:20px 20px 18px; font-family:var(--mono); display:flex; flex-direction:column}
-.gui-top{display:flex; justify-content:space-between; align-items:center; margin-bottom:14px}
-.gui-top .mode{font-size:11px; letter-spacing:.1em; color:var(--teal-lite)}
-.gui-top .st{font-size:10.5px; color:#7d909c}
-.gui-screen{background:#060d14; border:1px solid #17323a; border-radius:6px; padding:12px 14px; color:#7fe3d8; font-size:12.5px; line-height:1.7; margin-bottom:18px}
-.gui-screen .k{color:#4c6b72}
-.gui-label{font-size:10.5px; letter-spacing:.1em; color:#6d818d; text-transform:uppercase; margin-bottom:12px}
-.bars{display:flex; align-items:flex-end; gap:14px; height:120px; padding-bottom:6px; border-bottom:1px solid #1e2c37; margin-bottom:6px}
-.bar{flex:1; display:flex; flex-direction:column; align-items:center; gap:7px; height:100%; justify-content:flex-end}
-.bar .col{width:100%; background:linear-gradient(180deg,#12888c,#0e6e72); border-radius:3px 3px 0 0}
-.bar .v{font-size:12px; color:#bcd}
-.bar .n{font-size:10px; color:#5f7480}
-.bar-x{display:flex; gap:14px; margin-top:8px}
-.bar-x span{flex:1; text-align:center; font-size:10px; color:#5f7480}
-.gui-sum{display:flex; justify-content:space-between; margin-top:16px; padding-top:14px; border-top:1px solid #1e2c37; font-size:12px; color:#9fb0ba}
-.gui-sum b{color:#fff; font-weight:600}
+/* technology cards */
+.tech-card{border:1px solid var(--line); border-radius:12px; background:var(--panel); padding:26px; display:flex; flex-direction:column; transition:border-color .15s, transform .15s}
+.tech-card:hover{border-color:var(--teal-line); transform:translateY(-2px)}
+.tech-card .k{font-family:var(--mono); font-size:10.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--teal); margin-bottom:10px}
+.tech-card h3{font-size:21px; margin-bottom:10px}
+.tech-card p{font-size:14.5px; color:var(--muted); margin-bottom:18px}
+.tech-card .go{margin-top:auto; font-weight:600; font-size:14.5px; color:var(--teal-deep)}
+.tech-card .go .ar{font-family:var(--mono)}
+.ai-band{margin-top:22px}
 
-/* workflow */
-.flow{display:grid; grid-template-columns:repeat(4,1fr)}
-.step{padding:26px 26px 26px 0; border-top:2px solid var(--ink)}
-.step:not(:last-child){border-right:1px solid var(--line)}
-.step .num{font-family:var(--display); font-weight:700; font-size:15px; color:var(--teal); display:flex; align-items:center; justify-content:space-between; margin-bottom:16px}
-.step .num .t{font-family:var(--mono); font-size:11px; letter-spacing:.04em; color:var(--faint); font-weight:500}
-.step h3{font-size:16px; margin-bottom:9px}
-.step p{font-size:14px; color:var(--muted)}
+/* recognition */
+.certs{display:grid; grid-template-columns:1fr 1fr; gap:26px}
+.cert{background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:16px 16px 20px; box-shadow:var(--shadow)}
+.cert a.img{display:block; border:1px solid var(--line-soft); border-radius:6px; overflow:hidden}
+.cert img{width:100%; height:auto}
+.cert .k{font-family:var(--mono); font-size:10.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--teal); margin:16px 4px 6px}
+.cert h3{font-size:17px; margin:0 4px 6px; line-height:1.3}
+.cert p{font-size:13.5px; color:var(--muted); margin:0 4px}
+.recog-note{margin-top:22px; font-size:14px; color:var(--muted)}
+.recog-note a{color:var(--teal); font-weight:600}
 
-/* system */
-.sys-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:22px}
-.comp{border:1px solid var(--line); border-radius:12px; background:var(--panel-2); overflow:hidden; display:flex; flex-direction:column}
-.comp .ph{background:#1C2A3B; aspect-ratio:4/3; display:flex; align-items:center; justify-content:center; overflow:hidden}
-.comp .ph img{width:100%; height:100%; object-fit:contain}
-.comp .body{padding:22px 22px 24px; flex:1; display:flex; flex-direction:column}
-.comp .k{font-family:var(--mono); font-size:10.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--teal); margin-bottom:9px}
-.comp h3{font-size:19px; margin-bottom:10px}
-.comp p{font-size:14px; color:var(--muted); margin-bottom:16px}
-.comp ul{list-style:none; margin-top:auto; display:flex; flex-direction:column; gap:8px}
-.comp li{font-size:13.5px; color:var(--body); padding-left:20px; position:relative}
-.comp li::before{content:"—"; position:absolute; left:0; color:var(--teal); font-family:var(--mono)}
+/* funding */
+.fund{border:1px solid var(--line); border-radius:12px; background:var(--panel); padding:26px}
+.fund .k{font-family:var(--mono); font-size:10.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--faint); margin-bottom:10px}
+.fund h3{font-size:19px; margin-bottom:10px}
+.fund p{font-size:14.5px; color:var(--muted)}
+.fund .when{font-family:var(--mono); font-size:12px; color:var(--teal-deep); margin-top:14px}
 
-/* science */
-.sciX{display:grid; grid-template-columns:1fr 1fr; gap:44px; align-items:start}
-.sci-card{background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:26px}
-.sci-card h3{font-size:19px; margin-bottom:12px}
-.sci-card p{font-size:14.5px; color:var(--muted); margin-bottom:18px}
-.biopanel{display:grid; grid-template-columns:repeat(4,1fr); gap:8px}
-.biochip{background:var(--panel-2); border:1px solid var(--line); border-radius:7px; padding:11px 8px; text-align:center}
-.biochip .nm{font-family:var(--mono); font-size:12px; color:var(--ink)}
-.biochip .ar{font-size:13px; font-weight:700}
-.biochip .ar.up{color:var(--coral)}.biochip .ar.dn{color:var(--teal)}
-.reason{display:flex; flex-direction:column}
-.reason .r{display:flex; gap:14px; padding:14px 0; border-bottom:1px solid var(--line-soft)}
-.reason .r:last-child{border-bottom:none}
-.reason .ri{font-family:var(--mono); font-size:12px; color:var(--teal); width:20px; flex-shrink:0}
-.reason .rt b{color:var(--ink); font-weight:600; font-size:14px; display:block; margin-bottom:2px}
-.reason .rt span{font-size:13px; color:var(--muted)}
-
-/* demo */
-.demo-grid{display:grid; grid-template-columns:1fr 1fr; gap:30px; align-items:stretch}
-.demo-inputs,.demo-out{background:#0a121a; border:1px solid #1e2c37; border-radius:12px; padding:26px; display:flex; flex-direction:column}
-.demo-inputs h4,.demo-out h4{color:#fff; font-family:var(--display); font-size:15px; margin-bottom:16px; font-weight:600}
-.demo-hint{background:#12202a; border:1px solid #24343f; border-left:2px solid var(--teal); border-radius:0 7px 7px 0; padding:11px 14px; font-size:13px; color:#9fb0ba; margin-bottom:22px; line-height:1.5}
-.demo-hint b{color:var(--teal-lite); font-weight:600}
-.ctrl{margin-bottom:20px}
-.ctrl .lab{display:flex; justify-content:space-between; font-size:13px; color:#aebac2; margin-bottom:9px}
-.ctrl .lab b{color:var(--teal-lite); font-family:var(--mono); font-weight:500}
-input[type=range]{width:100%; -webkit-appearance:none; appearance:none; height:4px; border-radius:4px; background:#22333f; outline:none}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none; width:17px; height:17px; border-radius:50%; background:#12888c; cursor:pointer; border:2px solid #0a121a; box-shadow:0 0 0 1px #12888c}
-input[type=range]::-moz-range-thumb{width:15px; height:15px; border-radius:50%; background:#12888c; cursor:pointer; border:2px solid #0a121a}
-.toggles{display:flex; gap:8px; flex-wrap:wrap}
-.tg{font-size:12.5px; color:#aebac2; background:#12202a; border:1px solid #24343f; border-radius:100px; padding:7px 14px; cursor:pointer; transition:all .15s; user-select:none}
-.tg.on{background:var(--teal); color:#fff; border-color:var(--teal)}
-.seg{display:flex; background:#12202a; border:1px solid #24343f; border-radius:8px; overflow:hidden}
-.seg button{flex:1; font-size:12.5px; color:#aebac2; background:none; border:none; padding:9px 4px; cursor:pointer; transition:all .15s}
-.seg button.on{background:var(--teal); color:#fff}
-.gauge-wrap{display:flex; flex-direction:column; align-items:center; justify-content:center; flex:1}
-.gauge{width:210px; height:120px}
-.gval{font-family:var(--display); font-weight:600; font-size:46px; color:#fff; text-align:center; line-height:1}
-.gval small{font-size:20px; color:#7d909c}
-.gband{font-family:var(--mono); font-size:12px; letter-spacing:.08em; text-transform:uppercase; margin-top:10px; padding:5px 14px; border-radius:100px; display:inline-block}
-.demo-foot{font-family:var(--mono); font-size:11px; color:#6d818d; margin-top:18px; text-align:center}
-
-/* platforms */
-.plat{border:1px solid var(--line); border-radius:12px; padding:24px; background:var(--panel); transition:border-color .15s, transform .15s}
-.plat:hover{border-color:var(--teal-line); transform:translateY(-2px)}
-.plat .k{font-family:var(--mono); font-size:10.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--faint); margin-bottom:12px}
-.plat h3{font-size:19px; color:var(--teal-deep); margin-bottom:10px}
-.plat p{font-size:13.5px; color:var(--muted)}
-
-/* investment */
-.inv-grid{display:grid; grid-template-columns:1fr 1fr; gap:48px; align-items:center}
-.inv-stats{display:grid; grid-template-columns:1fr 1fr; gap:16px}
-.inv-body h2{margin-bottom:16px}
-.inv-body p{font-size:15.5px; color:var(--body); margin-bottom:16px}
-.inv-tags{display:flex; gap:8px; flex-wrap:wrap; margin-top:20px}
-.inv-tags span{font-family:var(--mono); font-size:12px; color:var(--teal-deep); background:var(--teal-tint); border:1px solid var(--teal-line); border-radius:100px; padding:6px 13px}
+/* status */
+.statusbox{background:var(--panel); border:1px solid var(--line); border-left:4px solid var(--teal); border-radius:0 10px 10px 0; padding:26px 30px; max-width:52em}
+.statusbox p{margin-bottom:12px; font-size:15.5px}
+.statusbox p:last-child{margin-bottom:0}
 
 @media(max-width:940px){
-  .hero-grid,.proof-grid,.sciX,.demo-grid,.inv-grid{grid-template-columns:1fr}
-  .hero-grid{gap:36px}
-  .sys-grid{grid-template-columns:1fr}
-  .flow{grid-template-columns:1fr 1fr}
+  .hero-facts{grid-template-columns:1fr 1fr}
+  .certs{grid-template-columns:1fr}
 }
 @media(max-width:560px){
-  .flow{grid-template-columns:1fr}
-  .step:not(:last-child){border-right:none}
-  .biopanel{grid-template-columns:repeat(2,1fr)}
-  .hero{padding-top:44px}
-  .inv-stats{grid-template-columns:1fr 1fr}
+  .home-hero{padding:56px 0 48px}
+  .hero-facts{grid-template-columns:1fr}
 }
 </style>
 </head>
@@ -155,15 +74,11 @@ input[type=range]::-moz-range-thumb{width:15px; height:15px; border-radius:50%; 
 <header class="nav">
   <div class="nav-in">
     <a class="nav-logo" href="index.html"><img src="images/aatg_logo.png" alt="AATG — Advanced Analytical Technology Group"></a>
-    <nav class="nav-links" id="navlinks">
-      <a href="#problem">Problem</a>
-      <a href="#system">System</a>
-      <a href="#advantage">Advantage</a>
-      <a href="#science">Science</a>
-      <a href="#demo">Live Demo</a>
-      <a href="#invest">Investment</a>
+    <nav class="nav-links" id="navlinks" aria-label="Site pages">
+      <a class="cur" aria-current="page" href="index.html">Home</a>
+      <a href="breathdx.html">BreathDX</a>
       <a href="gc-detector.html">Detection core</a>
-      <a class="alt" href="r-guard.html">r-Guard ↗</a>
+      <a href="r-guard.html">r-Guard</a>
       <a href="about.html">About</a>
       <a class="nav-cta" href="#contact">Contact</a>
     </nav>
@@ -172,357 +87,125 @@ input[type=range]::-moz-range-thumb{width:15px; height:15px; border-radius:50%; 
 </header>
 
 <!-- HERO -->
-<section class="hero" id="top">
+<section class="home-hero" id="top">
   <div class="wrap">
-    <div class="hero-grid">
-      <div>
-        <span class="eyebrow">AATG · Point-of-care breath diagnostics</span>
-        <div class="tags">
-          <span class="tag lead">Lung Cancer</span>
-          <span class="tag lead">Breast Cancer</span>
-          <span class="tag">Multi-disease platform</span>
-        </div>
-        <h1>Cancer screening from a <span class="u">single breath.</span></h1>
-        <p class="lede">A complete point-of-care system — from a handheld breath sampler to a compact analyzer to a <b>calibrated AI risk report</b> — delivered in under 15 minutes. No needles. No radiation. No specialist required.</p>
-        <div class="cta-row">
-          <a class="btn btn-primary" href="#system">See the system <span class="ar">→</span></a>
-          <a class="btn btn-ghost" href="#demo">Try the live demo</a>
-        </div>
-        <div class="hero-trust">
-          <span><span class="dot"></span><b>Working prototype</b> — built &amp; running</span>
-          <span><span class="dot"></span>Patent-pending · <b>IP protected</b></span>
-          <span><span class="dot"></span>NJ CSIT-supported</span>
-        </div>
-      </div>
-      <div>
-        <div class="device-card">
-          <span class="pill-live" style="position:absolute; top:20px; right:20px; z-index:3"><span class="pulse"></span>PROTOTYPE</span>
-          <img src="images/sampler-controller.png" alt="BreathDX-C handheld breath sampler controller">
-          <div class="device-meta">
-            <div>
-              <div class="name">BreathDX-C</div>
-              <div class="role">Handheld breath sampler</div>
-            </div>
-            <div style="text-align:right">
-              <div class="mono" style="font-size:12px;color:var(--teal-deep);font-weight:500">300 mL</div>
-              <div class="mono" style="font-size:10px;color:var(--faint);text-transform:uppercase;letter-spacing:.06em">multi-breath sample</div>
-            </div>
-          </div>
-        </div>
-      </div>
+    <span class="eyebrow">Advanced Analytical Technology Group · New Jersey</span>
+    <h1>Instruments that tell you <span class="u">which molecule</span> is there.</h1>
+    <p class="lede">AATG is a New Jersey R&amp;D company. Our long-term goal is a <b>low-cost breath test for early cancer screening</b>, starting with lung and breast cancer. Our first product is a new class of compact gas chromatography detector that identifies each compound as it elutes. Paired with our fast GC, it gives labs molecular identity at high throughput without a mass spectrometer.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="#technology">Our technology <span class="ar">→</span></a>
+      <a class="btn btn-ghost" style="color:#fff; border-color:rgba(255,255,255,.25)" href="#contact">Contact us</a>
     </div>
-  </div>
-  <svg class="breathline" viewBox="0 0 1440 120" preserveAspectRatio="none">
-    <path id="bl1" d="M0,80 C120,80 140,30 220,30 C300,30 300,95 380,95 C460,95 470,20 560,20 C650,20 650,88 740,88 C830,88 840,44 920,44 C1000,44 1010,72 1100,72 C1190,72 1200,52 1290,52 C1380,52 1400,80 1440,80"/>
-  </svg>
-</section>
-
-<!-- PROOF -->
-<section class="dark" id="proof">
-  <div class="wrap">
-    <div class="section-head">
-      <span class="eyebrow">Built, not promised</span>
-      <h2>A working device, capturing real breath data.</h2>
-      <p>The hardware exists and runs today. This is a live capture from the collection software — multiple deep-lung breaths accumulated into a single, volume-verified sample.</p>
-    </div>
-    <div class="proof-grid">
-      <div class="proof-facts">
-        <div class="pf rv"><div class="pf-k">Multi-breath</div><div class="pf-t">Accumulates several deep-lung breaths into one representative sample.</div></div>
-        <div class="pf rv"><div class="pf-k">Volume-verified</div><div class="pf-t">Every breath is measured, and the sample confirmed against a target volume.</div></div>
-        <div class="pf rv"><div class="pf-k">Guided collection</div><div class="pf-t">Paced prompts help weak or elderly patients complete a clean sample.</div></div>
-        <div class="pf rv"><div class="pf-k">Sealed for transport</div><div class="pf-t">Stabilized on collection — no cold chain, analyze on-site or off.</div></div>
-      </div>
-      <div class="gui rv">
-        <div class="gui-top"><span class="mode">● COLLECTION MODE</span><span class="st">SAMPLE 3 · DONE</span></div>
-        <div class="gui-screen">
-          SAMPLE 3 DONE<br>
-          <span class="k">vol:</span>300 mL &nbsp; <span class="k">br:</span>3<br>
-          <span class="k">status:</span> replace tube
-        </div>
-        <div class="gui-label">Per-breath volume — current sample</div>
-        <div class="bars">
-          <div class="bar"><span class="v">130</span><div class="col" style="height:100%"></div><span class="n">mL</span></div>
-          <div class="bar"><span class="v">89</span><div class="col" style="height:68%"></div><span class="n">mL</span></div>
-          <div class="bar"><span class="v">80</span><div class="col" style="height:61%"></div><span class="n">mL</span></div>
-        </div>
-        <div class="bar-x"><span>breath 1</span><span>breath 2</span><span>breath 3</span></div>
-        <div class="gui-sum"><span>Cumulative collected</span><b>299 mL / 300 mL target</b></div>
-      </div>
+    <div class="hero-facts">
+      <a href="#recognition"><div class="k">Create the Future 2026</div><div class="t">Two entries named to the Top 100</div></a>
+      <a href="#funding"><div class="k">NSF SBIR</div><div class="t">Invited to submit a full Phase I proposal</div></a>
+      <a href="#funding"><div class="k">New Jersey CSIT</div><div class="t">R&amp;D voucher, 2022–2023</div></a>
+      <a href="#status"><div class="k">Stage</div><div class="t">R&amp;D: working prototypes and subsystems</div></a>
     </div>
   </div>
 </section>
 
-<!-- PROBLEM -->
-<section id="problem">
+<!-- TECHNOLOGY -->
+<section id="technology">
   <div class="wrap">
     <div class="section-head">
-      <span class="eyebrow">The problem</span>
-      <h2>Current screening leaves too many people behind.</h2>
-      <p>Imaging and lab-based analysis each carry barriers that cut access, accuracy, or both. BreathDX was designed to close every one of them.</p>
-    </div>
-    <div class="prob-list">
-      <div class="prob rv">
-        <div class="idx">01</div>
-        <div><h3>Imaging finds tumors — not early risk</h3><p class="p-old">CT and mammography detect a tumor that already exists. 85% of lung cancers are found at late stage, when survival drops sharply.</p></div>
-        <div class="p-fix"><span class="lbl">BreathDX approach</span>Detects metabolic VOC changes that <b>precede visible tumor formation</b> — enabling earlier risk stratification.</div>
-      </div>
-      <div class="prob rv">
-        <div class="idx">02</div>
-        <div><h3>Breath samples degrade before analysis</h3><p class="p-old">Polymer collection bags lose and add compounds — the sample analyzed isn't the sample collected — and cold-chain adds cost and failure points.</p></div>
-        <div class="p-fix"><span class="lbl">BreathDX approach</span>Captures and <b>stabilizes the sample at collection</b> — transportable without refrigeration, engineered to preserve the native VOC profile.</div>
-      </div>
-      <div class="prob rv">
-        <div class="idx">03</div>
-        <div><h3>Lab instruments are impractical for point-of-care</h3><p class="p-old">Gold-standard analysis (GC-MS) needs large, expensive, lab-bound equipment and trained chemists. eNose platforms trade away molecular specificity.</p></div>
-        <div class="p-fix"><span class="lbl">BreathDX approach</span>A <b>~15 lb desktop analyzer</b> that needs no specialist — bringing lab-grade sensitivity to any clinical setting.</div>
-      </div>
-      <div class="prob rv">
-        <div class="idx">04</div>
-        <div><h3>Pattern-only systems lack accuracy</h3><p class="p-old">Electronic-nose devices read broad patterns with no molecular specificity — prone to diet and environmental confounders, with reported accuracy often at 70–80%.</p></div>
-        <div class="p-fix"><span class="lbl">BreathDX approach</span>Resolves <b>individual molecules</b> and pairs them with AI pattern recognition — targeting &gt;90% classification accuracy.</div>
-      </div>
-      <div class="prob rv">
-        <div class="idx">05</div>
-        <div><h3>Screening doesn't reach — or repeat — where it's needed</h3><p class="p-old">Mammography and CT are centralized, costly ($100–$500+), and uncomfortable — creating access barriers and making frequent repeat screening a financial burden.</p></div>
-        <div class="p-fix"><span class="lbl">BreathDX approach</span><b>Portable, non-invasive, low-cost per test</b> — no physical examination, making routine repeat screening viable across diverse communities.</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- WORKFLOW -->
-<section id="workflow">
-  <div class="wrap">
-    <div class="section-head">
-      <span class="eyebrow">The workflow</span>
-      <h2>Collect. Analyze. Report. Under 15 minutes.</h2>
-      <p>A fully integrated point-of-care sequence — from breath to clinical probability score — in any setting, no specialist required.</p>
-    </div>
-    <div class="flow">
-      <div class="step rv"><div class="num">01<span class="t">~1 min</span></div><h3>Patient breathes into the sampler</h3><p>A handheld sampler captures multiple deep-lung breaths through a disposable mouthpiece. No prep, no discomfort.</p></div>
-      <div class="step rv"><div class="num">02<span class="t">5–12 min</span></div><h3>Analyzer resolves the VOCs</h3><p>The sample loads into the compact analyzer (~15 lbs), where target compounds are identified and quantified at sub-ppb sensitivity.</p></div>
-      <div class="step rv"><div class="num">03<span class="t">~2 min</span></div><h3>AI computes a risk score</h3><p>The BreathDX AI combines the VOC panel with patient risk factors to produce a single calibrated cancer probability.</p></div>
-      <div class="step rv"><div class="num">04<span class="t">~15 min total</span></div><h3>Clinician acts</h3><p>A clear probability score with supporting evidence guides the decision: reassure, monitor, or refer — at the point of care.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- SYSTEM -->
-<section class="alt-bg" id="system">
-  <div class="wrap">
-    <div class="section-head">
-      <span class="eyebrow">The complete system</span>
-      <h2>Three components. One integrated solution.</h2>
-      <p>BreathDX is a complete hardware-to-report system, purpose-built for point-of-care cancer screening — not software alone.</p>
-    </div>
-    <div class="sys-grid">
-      <div class="comp rv">
-        <div class="ph"><img src="images/sampler-controller-dark.png" alt="BreathDX-C handheld breath sampler"></div>
-        <div class="body">
-          <div class="k">Component 01</div>
-          <h3>Handheld breath sampler</h3>
-          <p>Battery-powered and guided, it accumulates multiple deep-lung breaths into one volume-verified sample, sealed for transport, storage, or on-site analysis.</p>
-          <ul>
-            <li>Multi-breath capture for sufficient VOC volume</li>
-            <li>Disposable, single-use mouthpiece</li>
-            <li>Collect off-site — transportable, no cold chain</li>
-            <li>Guided collection for weak or elderly patients</li>
-          </ul>
-        </div>
-      </div>
-      <div class="comp rv">
-        <div class="ph"><img src="images/Analyzer.png" alt="BreathDX analyzer"></div>
-        <div class="body">
-          <div class="k">Component 02</div>
-          <h3>BreathDX analyzer</h3>
-          <p>A compact desktop instrument (~15 lbs) built on <a href="gc-detector.html" style="color:var(--teal);font-weight:600">AATG's detection core</a>, reaching the sensitivity needed to resolve cancer-associated VOCs. Screening and confirmation modes.</p>
-          <div class="specrow sq">
-            <div><div class="val">≤1<small class="mono" style="font-size:12px"> ppb</small></div><div class="cap">Sensitivity (target)</div></div>
-            <div><div class="val">~15<small class="mono" style="font-size:12px"> lb</small></div><div class="cap">Footprint</div></div>
-            <div><div class="val">5–15<small class="mono" style="font-size:11px"> min</small></div><div class="cap">Cycle</div></div>
-            <div><div class="val">&gt;90<small style="color:var(--teal)">%</small></div><div class="cap">Accuracy (target)*</div></div>
-          </div>
-        </div>
-      </div>
-      <div class="comp rv">
-        <div class="ph"><img src="images/AI-screen.png" alt="BreathDX AI risk report"></div>
-        <div class="body">
-          <div class="k">Component 03</div>
-          <h3>BreathDX AI platform</h3>
-          <p>Software that turns VOC measurements into a calibrated cancer risk score — weighing patient demographics and clinical risk factors against evidence from hundreds of peer-reviewed studies.</p>
-          <ul>
-            <li>Lung &amp; breast cancer on the same device</li>
-            <li>Clinician-ready probability report</li>
-            <li>Evidence-graded biomarker breakdown</li>
-            <li>Expandable to new cancers via software</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-    <div class="ipband rv" style="margin-top:28px">
-      <span class="k">INVESTOR NOTE · REVENUE MODEL</span>
-      <p><b>Razor-and-blade economics.</b> A hardware instrument sale to clinics plus recurring per-test consumable revenue (collection tubes, mouthpieces). Test cost is a fraction of mammography ($100–$250) or low-dose CT ($200–$500+), enabling broad adoption and high-volume throughput.</p>
-    </div>
-  </div>
-</section>
-
-<!-- ADVANTAGE -->
-<section id="advantage">
-  <div class="wrap">
-    <div class="section-head">
-      <span class="eyebrow">Competitive advantage</span>
-      <h2>Why BreathDX outperforms existing methods.</h2>
-      <p>Current tools are expensive, invasive, slow, or out of reach for primary care. The platform closes every gap at once.</p>
-    </div>
-    <div class="cmp-wrap rv">
-      <table class="cmp">
-        <thead><tr>
-          <th>Criterion</th><th>Low-dose CT</th><th>Bronchoscopy / biopsy</th><th>Blood-based tests</th><th>Other breath methods</th><th class="us">BreathDX (AATG)</th>
-        </tr></thead>
-        <tbody>
-          <tr><th>Invasiveness</th><td>Non-invasive</td><td>Highly invasive</td><td>Blood draw</td><td>Non-invasive</td><td class="us">Exhaled breath only</td></tr>
-          <tr><th>Radiation</th><td>Yes — ionising</td><td>Minimal</td><td>None</td><td>None</td><td class="us">Zero radiation</td></tr>
-          <tr><th>Time to result</th><td>Days–weeks</td><td>Days–weeks</td><td>Hours–days</td><td>Hours — varies</td><td class="us">~15 min, point-of-care</td></tr>
-          <tr><th>Cost per test</th><td>$200–$500+</td><td>$1,500–$8,000+</td><td>$100–$400</td><td>Often research-only</td><td class="us">Fraction of CT / mammography</td></tr>
-          <tr><th>Primary-care ready</th><td>No — specialist</td><td>No — hospital</td><td>Lab infrastructure</td><td>Research settings</td><td class="us">Any clinical setting</td></tr>
-          <tr><th>Multi-disease</th><td>Single modality</td><td>Single site</td><td>Separate tests</td><td>Single-disease typical</td><td class="us">LC + BC + expandable</td></tr>
-          <tr><th>Probability score</th><td>Radiologist reads</td><td>Pathologist reads</td><td>Positive / negative</td><td>Limited AI</td><td class="us">AI probability score + report</td></tr>
-          <tr><th>IP position</th><td>Established</td><td>Established</td><td>Competitive</td><td>Publication-stage</td><td class="us">Patent pending</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="foot-note">* R&amp;D-stage platform. Cost and performance figures are projections based on published literature. Clinical validation studies are planned.</p>
-  </div>
-</section>
-
-<!-- SCIENCE -->
-<section id="science" class="alt-bg">
-  <div class="wrap">
-    <div class="section-head">
-      <span class="eyebrow">The science</span>
-      <h2>Grounded in large-scale research. Powered by AI.</h2>
-      <p>The biology of breath is public, peer-reviewed science. How we detect it, and how our model weighs it, is proprietary.</p>
-    </div>
-    <div class="sciX">
-      <div class="sci-card rv">
-        <h3>Your breath carries the signal</h3>
-        <p>As cancer cells grow, altered metabolism generates volatile organic compounds (VOCs) that enter the bloodstream and are exhaled. BreathDX resolves a validated panel across multiple compound classes:</p>
-        <div class="biopanel">
-          <div class="biochip"><div class="nm">Marker A</div><div class="ar up">▲</div></div>
-          <div class="biochip"><div class="nm">Marker B</div><div class="ar up">▲</div></div>
-          <div class="biochip"><div class="nm">Marker C</div><div class="ar up">▲</div></div>
-          <div class="biochip"><div class="nm">Marker D</div><div class="ar up">▲</div></div>
-          <div class="biochip"><div class="nm">Marker E</div><div class="ar up">▲</div></div>
-          <div class="biochip"><div class="nm">Marker F</div><div class="ar dn">▼</div></div>
-          <div class="biochip"><div class="nm">Marker G</div><div class="ar dn">▼</div></div>
-          <div class="biochip"><div class="nm">Marker H</div><div class="ar up">▲</div></div>
-        </div>
-        <p class="note-ip">Specific biomarker identities are proprietary. Full panel available to qualified collaborators under NDA.</p>
-      </div>
-      <div class="sci-card rv">
-        <h3>How the AI reasons</h3>
-        <p>The model takes in measured biomarker readings and the patient's clinical risk factors, and returns a single calibrated probability — the way a clinician weighs several tests at once into one judgement.</p>
-        <div class="reason">
-          <div class="r"><span class="ri">in</span><div class="rt"><b>Clinical risk factors</b><span>Age, history, and exposures set the starting context for the patient.</span></div></div>
-          <div class="r"><span class="ri">in</span><div class="rt"><b>Measured biomarker panel</b><span>Quantified VOC readings from the analyzer, evidence-weighted against the research base.</span></div></div>
-          <div class="r"><span class="ri">out</span><div class="rt"><b>Calibrated probability + evidence</b><span>One clinically interpretable score with a supporting biomarker breakdown.</span></div></div>
-        </div>
-        <p class="note-ip">Detection method and model internals are IP-protected. The demo below shows behaviour, not mechanism.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- DEMO -->
-<section class="dark" id="demo">
-  <div class="wrap">
-    <div class="section-head">
-      <span class="eyebrow">Live demonstration</span>
-      <h2>See the risk model respond.</h2>
-      <p>Set the clinical risk factors and biomarker readings — the calibrated probability updates in real time. Biomarker identities are anonymised (IP protected).</p>
-    </div>
-    <div class="demo-grid">
-      <div class="demo-inputs">
-        <h4>Patient profile &amp; biomarker input</h4>
-        <div class="demo-hint"><b>Try it:</b> pick an age band, tap the risk factors, and drag the marker sliders — the risk level on the right updates as you go.</div>
-        <div class="ctrl">
-          <div class="lab"><span>Age band</span><b id="ageLab">50–59</b></div>
-          <div class="seg" id="ageSeg">
-            <button data-v="0">&lt;40</button><button data-v="1">40–49</button><button class="on" data-v="2">50–59</button><button data-v="3">60–69</button><button data-v="4">70+</button>
-          </div>
-        </div>
-        <div class="ctrl">
-          <div class="lab"><span>Risk factors</span></div>
-          <div class="toggles" id="rf">
-            <span class="tg" data-w="18">Smoking history</span>
-            <span class="tg" data-w="12">Occupational exposure</span>
-            <span class="tg" data-w="10">Family history</span>
-            <span class="tg" data-w="8">COPD / dense tissue</span>
-          </div>
-        </div>
-        <div class="ctrl"><div class="lab"><span>Marker A</span><b><span id="vA">Normal</span></b></div><input type="range" min="0" max="100" value="20" id="A"></div>
-        <div class="ctrl"><div class="lab"><span>Marker C</span><b><span id="vC">Normal</span></b></div><input type="range" min="0" max="100" value="20" id="C"></div>
-        <div class="ctrl" style="margin-bottom:0"><div class="lab"><span>Marker F <span style="color:#5f7480">(protective)</span></span><b><span id="vF">Normal</span></b></div><input type="range" min="0" max="100" value="60" id="F"></div>
-      </div>
-      <div class="demo-out">
-        <h4>Calibrated risk output</h4>
-        <div class="gauge-wrap">
-          <svg class="gauge" viewBox="0 0 210 120">
-            <path d="M15 115 A90 90 0 0 1 195 115" fill="none" stroke="#22333f" stroke-width="14" stroke-linecap="round"/>
-            <path id="arc" d="M15 115 A90 90 0 0 1 195 115" fill="none" stroke="#12888c" stroke-width="14" stroke-linecap="round" stroke-dasharray="283" stroke-dashoffset="283" style="transition:stroke-dashoffset .5s cubic-bezier(.2,.7,.2,1), stroke .3s"/>
-          </svg>
-          <div class="gval" id="pct">18<small>%</small></div>
-          <div style="text-align:center"><span class="gband" id="band">Low risk</span></div>
-        </div>
-        <div class="demo-foot">Illustrative model behaviour on anonymised inputs · not a diagnosis</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- PLATFORMS -->
-<section id="platforms">
-  <div class="wrap">
-    <div class="section-head">
-      <span class="eyebrow">Additional platforms</span>
-      <h2>One detection core, many missions.</h2>
-      <p>AATG's <a href="gc-detector.html" style="color:var(--teal);font-weight:600">detection core</a> extends beyond diagnostics into security, defense, and pharmaceutical compliance.</p>
+      <span class="eyebrow">Our technology</span>
+      <h2>One detection platform, three applications.</h2>
+      <p>Each product is built on the same detection core and the same identification software. Each page below goes into detail.</p>
     </div>
     <div class="grid-3">
-      <div class="plat rv"><div class="k">Security · Detection</div><h3>r-Trace™</h3><p>High-sensitivity explosive trace detection for airports, venues, and critical infrastructure — with no radioactive source and no licensing burden.</p></div>
-      <div class="plat rv"><div class="k">Defense · Safety</div><h3>r-CWA™</h3><p>Broad-spectrum detection of chemical warfare agents and toxic industrial compounds. Wearable, battery-powered, built for continuous field monitoring.</p></div>
-      <div class="plat rv"><div class="k">Pharma · Compliance</div><h3>r-Pharm™</h3><p>On-site cleaning-validation analyzer for pharmaceutical manufacturing — results in under a minute, replacing lab-based analysis and cutting downtime.</p></div>
-    </div>
-    <div class="guard-strip rv" style="margin-top:20px">
-      <div class="gt">
-        <div class="k">Featured · Chemical threat detection</div>
+      <a class="tech-card rv" href="gc-detector.html">
+        <div class="k">First product · Laboratories</div>
+        <h3>Detection core</h3>
+        <p>A compact gas chromatography detector that identifies each compound as it elutes, by its molecular fingerprint and not by retention time alone. Built for labs that need identity without a mass spectrometer.</p>
+        <span class="go">About the detection core <span class="ar">→</span></span>
+      </a>
+      <a class="tech-card rv" href="breathdx.html">
+        <div class="k">Long-term goal · Clinical screening</div>
+        <h3>BreathDX™</h3>
+        <p>A breath test for early cancer screening, starting with lung and breast cancer: a handheld breath sampler, a compact analyzer and a calibrated risk report.</p>
+        <span class="go">About BreathDX <span class="ar">→</span></span>
+      </a>
+      <a class="tech-card rv" href="r-guard.html">
+        <div class="k">Defense · Public safety</div>
         <h3>r-Guard™</h3>
-        <p>AATG's dedicated chemical-threat detection system for defense and public-safety deployment.</p>
-      </div>
-      <a class="btn btn-primary" href="r-guard.html">Explore r-Guard <span class="ar">→</span></a>
+        <p>Multi-threat CBRN identification at the point of exposure: chemical warfare agents, explosives and toxic industrial chemicals in one handheld instrument.</p>
+        <span class="go">About r-Guard <span class="ar">→</span></span>
+      </a>
+    </div>
+    <div class="ipband ai-band rv">
+      <span class="k">IDENTIFICATION SOFTWARE</span>
+      <p><b>A Bayesian model identifies each compound with a calibrated confidence</b>, so a non-specialist can see when to rely on an assignment and when to send a sample out. The same approach carries across all three applications.</p>
     </div>
   </div>
 </section>
 
-<!-- INVESTMENT -->
-<section class="alt-bg" id="invest">
+<!-- RECOGNITION -->
+<section class="alt-bg" id="recognition">
   <div class="wrap">
-    <div class="inv-grid">
-      <div class="inv-body">
-        <span class="eyebrow">Investment &amp; partnership</span>
-        <h2 style="margin-top:16px">A fundable New Jersey deep-tech story.</h2>
-        <p>AATG has built a proprietary molecular-detection platform and is commercializing its first application — BreathDX — into two large, underserved screening markets, on a proven hardware-plus-consumable model.</p>
-        <p>We're actively seeking investment and strategic partners. Full biomarker panel, detection methodology, and AI pipeline are available to qualified collaborators and licensees under NDA.</p>
-        <div class="inv-tags">
-          <span><a href="https://contest.techbriefs.com/2026/top-100" target="_blank" rel="noopener" style="color:inherit">Create the Future 2026 — Top 100</a></span><span>NJ CSIT funded</span><span>FDA 510(k) pathway planned</span><span>Patent pending</span>
-        </div>
+    <div class="section-head">
+      <span class="eyebrow">Recognition</span>
+      <h2>Two Top 100 entries in Create the Future 2026.</h2>
+      <p>Both of AATG's entries in the 2026 Create the Future Design Contest were recognized as Top 100 entries, with Certificates of Achievement presented in December 2026 by SAE Media Group, the contest's producer.</p>
+    </div>
+    <div class="certs">
+      <figure class="cert rv">
+        <a class="img" href="images/ctf-2026-breathdx-certificate.jpg" target="_blank" rel="noopener"><img src="images/ctf-2026-breathdx-certificate.jpg" alt="Certificate of Achievement presented to Yin Sun, recognizing a Top 100 Entry in the Create the Future 2026 Design Contest: BreathDX – AI-Assisted Breath Analysis Platform for Rapid Non-Invasive Disease Screening" loading="lazy" width="1400" height="1083"></a>
+        <figcaption>
+          <div class="k">Top 100 Entry · Create the Future 2026</div>
+          <h3>BreathDX – AI-Assisted Breath Analysis Platform for Rapid Non-Invasive Disease Screening</h3>
+          <p>Certificate of Achievement presented to Yin Sun, December 2026.</p>
+        </figcaption>
+      </figure>
+      <figure class="cert rv">
+        <a class="img" href="images/ctf-2026-r-guard-certificate.jpg" target="_blank" rel="noopener"><img src="images/ctf-2026-r-guard-certificate.jpg" alt="Certificate of Achievement presented to Yin Sun, recognizing a Top 100 Entry in the Create the Future 2026 Design Contest: r-Guard, the Next-Gen Multi-Threat CBRN Identification at the Point of Exposure" loading="lazy" width="1400" height="1083"></a>
+        <figcaption>
+          <div class="k">Top 100 Entry · Create the Future 2026</div>
+          <h3>r-Guard™, the Next-Gen Multi-Threat CBRN Identification at the Point of Exposure</h3>
+          <p>Certificate of Achievement presented to Yin Sun, December 2026.</p>
+        </figcaption>
+      </figure>
+    </div>
+    <p class="recog-note">See the full list on the <a href="https://contest.techbriefs.com/2026/top-100" target="_blank" rel="noopener">Create the Future 2026 Top 100 page</a>.</p>
+  </div>
+</section>
+
+<!-- FUNDING -->
+<section id="funding">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Funding &amp; support</span>
+      <h2>Public programs behind the work.</h2>
+      <p>AATG's development has been supported by New Jersey and is moving through the federal SBIR program.</p>
+    </div>
+    <div class="grid-2">
+      <div class="fund rv">
+        <div class="k">U.S. National Science Foundation</div>
+        <h3>Invited to submit an SBIR Phase I proposal</h3>
+        <p>NSF accepted AATG's SBIR Project Pitch and invited a full Phase I proposal for the detection core.</p>
+        <div class="when">Project Pitch accepted · September 2026</div>
       </div>
-      <div class="inv-stats">
-        <div class="mcard rv"><div class="v">$11B<small>+</small></div><div class="l">Breast cancer diagnostics market by 2030</div></div>
-        <div class="mcard rv"><div class="v">$3B<small>+</small></div><div class="l">Lung cancer screening market by 2030</div></div>
-        <div class="mcard rv"><div class="v">2<small>+</small></div><div class="l">Cancers on one device — software-expandable</div></div>
-        <div class="mcard rv"><div class="v">~15<small class="mono" style="font-size:15px"> min</small></div><div class="l">Breath sample to probability score</div></div>
+      <div class="fund rv">
+        <div class="k">State of New Jersey</div>
+        <h3>NJ CSIT R&amp;D voucher</h3>
+        <p>An R&amp;D voucher from the New Jersey Commission on Science, Innovation and Technology supported AATG's early development work.</p>
+        <div class="when">2022–2023</div>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATUS -->
+<section class="alt-bg" id="status">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Where we are</span>
+      <h2>An R&amp;D-stage company, and we say so.</h2>
+    </div>
+    <div class="statusbox rv">
+      <p>Our instruments are working prototypes and subsystems. None is a cleared or commercially available product, and BreathDX has not yet been clinically validated.</p>
+      <p>Performance figures on this site are design targets for the intended products, not measured results.</p>
+      <p>Full technical detail is available to qualified partners under NDA. The <a href="about.html" style="color:var(--teal); font-weight:600">About page</a> covers our background and how we work with government and industry partners.</p>
     </div>
   </div>
 </section>
@@ -534,23 +217,21 @@ input[type=range]::-moz-range-thumb{width:15px; height:15px; border-radius:50%; 
       <div>
         <span class="eyebrow">Get in touch</span>
         <h2 style="margin:16px 0 14px">Let's talk.</h2>
-        <p style="color:#9fb0ba; font-size:17px; margin-bottom:26px; max-width:34em">We welcome clinical researchers, potential co-founders, investors, and SBIR/STTR program officers — on the breath platform or any AATG detection technology.</p>
+        <p style="color:#9fb0ba; font-size:17px; margin-bottom:26px; max-width:34em">We welcome laboratories that run gas chromatography, clinical researchers, investors, program officers and potential partners.</p>
         <div class="cdetails">
           <div class="cdet"><span class="ic">@</span><a href="mailto:info@advanced-analytical-technology-group.com">info@advanced-analytical-technology-group.com</a></div>
           <div class="cdet"><span class="ic">☎</span><a href="tel:+19083345927">(908) 334-5927</a></div>
           <div class="cdet"><span class="ic">◎</span><span>New Jersey, USA</span></div>
         </div>
-        <a class="big-cta" href="mailto:info@advanced-analytical-technology-group.com?subject=BreathDX%20Inquiry">Send a message →</a>
+        <a class="big-cta" href="mailto:info@advanced-analytical-technology-group.com?subject=AATG%20Inquiry">Send a message →</a>
       </div>
       <div>
-        <div class="eyebrow" style="margin-bottom:16px">Area of interest</div>
+        <div class="eyebrow" style="margin-bottom:16px">Go to a page</div>
         <div class="audience">
-          <a class="aud" href="mailto:info@advanced-analytical-technology-group.com?subject=Clinical%20Research"><span class="n">01</span> Breath diagnostics — clinical research</a>
-          <a class="aud" href="mailto:info@advanced-analytical-technology-group.com?subject=Investment"><span class="n">02</span> Breath diagnostics — investment / funding</a>
-          <a class="aud" href="mailto:info@advanced-analytical-technology-group.com?subject=Partnership"><span class="n">03</span> Co-founder / partnership</a>
-          <a class="aud" href="mailto:info@advanced-analytical-technology-group.com?subject=SBIR%20STTR"><span class="n">04</span> SBIR / STTR — program officer</a>
-          <a class="aud" href="mailto:info@advanced-analytical-technology-group.com?subject=Security%20Applications"><span class="n">05</span> r-Trace / r-CWA — security applications</a>
-          <a class="aud" href="mailto:info@advanced-analytical-technology-group.com?subject=Pharma%20Applications"><span class="n">06</span> r-Pharm — pharmaceutical applications</a>
+          <a class="aud" href="gc-detector.html"><span class="n">01</span> Detection core: GC laboratories</a>
+          <a class="aud" href="breathdx.html"><span class="n">02</span> BreathDX: breath cancer screening</a>
+          <a class="aud" href="r-guard.html"><span class="n">03</span> r-Guard: chemical threat identification</a>
+          <a class="aud" href="about.html"><span class="n">04</span> About AATG</a>
         </div>
       </div>
     </div>
@@ -561,10 +242,13 @@ input[type=range]::-moz-range-thumb{width:15px; height:15px; border-radius:50%; 
   <div class="wrap">
     <div class="ft-in">
       <a class="ft-logo" href="index.html"><img src="images/aatg_logo.png" alt="AATG"></a>
-      <nav class="ft-links">
-        <a href="#system">System</a><a href="#advantage">Advantage</a><a href="#demo">Live Demo</a><a href="#invest">Investment</a><a href="gc-detector.html">Detection core</a><a href="r-guard.html">r-Guard™</a><a href="about.html">About</a><a href="#contact">Contact</a>
+      <nav class="ft-links" aria-label="Site pages">
+        <a href="index.html">Home</a><a href="breathdx.html">BreathDX™</a><a href="gc-detector.html">Detection core</a><a href="r-guard.html">r-Guard™</a><a href="about.html">About</a><a href="index.html#recognition">Recognition</a><a href="index.html#contact">Contact</a>
       </nav>
     </div>
+    <nav class="ft-sub" aria-label="On this page">
+      <span class="lbl">On this page</span><a href="#technology">Technology</a><a href="#recognition">Recognition</a><a href="#funding">Funding</a><a href="#status">Where we are</a><a href="#contact">Contact</a>
+    </nav>
     <div class="ft-legal">
       <span>© Advanced Analytical Technology Group LLC, 2002–2026. All rights reserved.</span>
       <span>Proprietary technology · IP protected · R&amp;D-stage platform</span>
@@ -573,52 +257,5 @@ input[type=range]::-moz-range-thumb{width:15px; height:15px; border-radius:50%; 
 </footer>
 
 <script src="js/aatg.js"></script>
-<script>
-// breath line draw-in
-window.addEventListener('load',function(){
-  var p=document.getElementById('bl1');
-  if(p&&!window.matchMedia('(prefers-reduced-motion:reduce)').matches){
-    var L=p.getTotalLength(); p.style.strokeDasharray=L; p.style.strokeDashoffset=L;
-    p.getBoundingClientRect();
-    p.style.transition='stroke-dashoffset 2.4s cubic-bezier(.4,0,.2,1)'; p.style.strokeDashoffset=0;
-  }
-});
-
-// ---- live demo (black-box: inputs -> calibrated risk out) ----
-var state={age:2, rf:0, A:20, C:20, F:60};
-function clamp(x,a,b){return Math.max(a,Math.min(b,x))}
-function compute(){
-  var base=[3,6,10,16,24][state.age];
-  var markers=(state.A*0.20 + state.C*0.18);
-  var protect=(state.F-50)*0.14;
-  return clamp(Math.round(base + state.rf + markers*0.6 - protect),2,97);
-}
-function label(v){return v<20?'Normal':v<45?'Slightly elevated':v<70?'Elevated':'High'}
-function render(){
-  var p=compute();
-  document.getElementById('pct').innerHTML=p+'<small>%</small>';
-  var arc=document.getElementById('arc'); arc.style.strokeDashoffset=283-(283*p/100);
-  var band=document.getElementById('band'), col,txt,bg;
-  if(p<25){txt='Low risk';col='#12888c';bg='rgba(18,136,140,.15)'}
-  else if(p<50){txt='Moderate';col='#c9a227';bg='rgba(201,162,39,.15)'}
-  else if(p<72){txt='Elevated';col='#e07b3c';bg='rgba(224,123,60,.15)'}
-  else{txt='High risk';col='#d6552f';bg='rgba(214,85,47,.18)'}
-  band.textContent=txt; band.style.color=col; band.style.background=bg; arc.style.stroke=col;
-  document.getElementById('vA').textContent=label(state.A);
-  document.getElementById('vC').textContent=label(state.C);
-  document.getElementById('vF').textContent=label(state.F);
-}
-document.querySelectorAll('#ageSeg button').forEach(function(b){b.addEventListener('click',function(){
-  document.querySelectorAll('#ageSeg button').forEach(function(x){x.classList.remove('on')});
-  b.classList.add('on'); state.age=+b.dataset.v;
-  document.getElementById('ageLab').textContent=b.textContent; render();
-})});
-document.querySelectorAll('#rf .tg').forEach(function(t){t.addEventListener('click',function(){
-  t.classList.toggle('on');
-  var s=0; document.querySelectorAll('#rf .tg.on').forEach(function(x){s+=+x.dataset.w}); state.rf=s; render();
-})});
-['A','C','F'].forEach(function(id){document.getElementById(id).addEventListener('input',function(e){state[id]=+e.target.value; render()})});
-render();
-</script>
 </body>
 </html>
